@@ -1,0 +1,75 @@
+
+const API_URL = "http://localhost:8081/vehicles";
+
+window.onload = loadVehicles;
+
+function loadVehicles() {
+    fetch(API_URL)
+        .then(res => res.json())
+        .then(data => {
+            const table = document.getElementById("vehicleTable");
+            table.innerHTML = "";
+            data.forEach(v => {
+                table.innerHTML += `
+                <tr>
+                    <td>${v.id}</td>
+                    <td>${v.vehicleNumber}</td>
+                    <td>${v.ownerName}</td>
+                 <td>
+        <button class="edit-btn"
+            onclick="editVehicle(${v.id}, '${v.vehicleNumber}', '${v.ownerName}')">
+            Edit
+        </button>
+        <button class="delete-btn"
+            onclick="deleteVehicle(${v.id})">
+            Delete
+        </button>
+    </td>         
+                        
+                        
+                </tr>`;
+            });
+        });
+}
+
+function saveVehicle() {
+    const id = document.getElementById("vehicleId").value;
+    const vehicleNumber = document.getElementById("vehicleNumber").value;
+    const ownerName = document.getElementById("ownerName").value;
+
+    if (id) {
+        // UPDATE
+        fetch(`${API_URL}/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ vehicleNumber, ownerName })
+        }).then(resetForm);
+    } else {
+        // ADD
+        fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ vehicleNumber, ownerName })
+        }).then(resetForm);
+    }
+}
+
+function editVehicle(id, vehicleNumber, ownerName) {
+    document.getElementById("vehicleId").value = id;
+    document.getElementById("vehicleNumber").value = vehicleNumber;
+    document.getElementById("ownerName").value = ownerName;
+    document.getElementById("saveBtn").innerText = "Update Vehicle";
+}
+
+function deleteVehicle(id) {
+    fetch(`${API_URL}/${id}`, { method: "DELETE" })
+        .then(loadVehicles);
+}
+
+function resetForm() {
+    document.getElementById("vehicleId").value = "";
+    document.getElementById("vehicleNumber").value = "";
+    document.getElementById("ownerName").value = "";
+    document.getElementById("saveBtn").innerText = "Add Vehicle";
+    loadVehicles();
+}

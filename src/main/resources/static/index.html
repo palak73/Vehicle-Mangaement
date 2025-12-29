@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vehicle Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🚗 Vehicle Management System</h1>
+
+
+    <div class="form">
+        <input type="hidden" id="vehicleId">
+        <input type="text" id="vehicleNumber" placeholder="Vehicle Number">
+        <input type="text" id="ownerName" placeholder="Owner Name">
+        <button id="saveBtn" onclick="saveVehicle()">Add Vehicle</button>
+
+    </div>
+
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Vehicle Number</th>
+            <th>Owner Name</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody id="vehicleTable"></tbody>
+    </table>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
